@@ -83,7 +83,7 @@ function parseColor(color: string): [number, number, number] {
   }
   const match = color.match(/rgb\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)\)/i);
   if (match) {
-    return [parseInt(match[1]), parseInt(match[2]), parseInt(match[3])];
+    return [parseInt(match[1], 10), parseInt(match[2], 10), parseInt(match[3], 10)];
   }
   return [0, 0, 0];
 }
@@ -259,7 +259,6 @@ export const DitherShader: React.FC<DitherShaderProps> = ({
               }
               break;
             }
-            case "original":
             default: {
               // Apply dithering while preserving colors
               const ditherAmount = ditherThreshold - 0.5;
@@ -421,7 +420,7 @@ export const DitherShader: React.FC<DitherShaderProps> = ({
     };
 
     // If image is already loaded, reprocess it
-    if (imageRef.current && imageRef.current.complete) {
+    if (imageRef.current?.complete) {
       processImage(imageRef.current);
     } else {
       // Load the image

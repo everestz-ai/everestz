@@ -14,17 +14,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  // Set NEXT_PUBLIC_SITE_URL in deployed environments so social
-  // image URLs resolve against the real domain.
-  metadataBase: process.env.NEXT_PUBLIC_SITE_URL
-    ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
-    : undefined,
+  metadataBase: new URL(
+    "https://everestz.com",
+  ),
   title: {
     default: `${site.name} — Building Intelligence at Altitude`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
+  icons: {
+    icon: [{ url: "/logo.png", sizes: "1024x1024", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     title: `${site.name} — Building Intelligence at Altitude`,
     description: site.description,
@@ -32,16 +34,20 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/everest-bg.jpg",
-        alt: "Snow-covered Himalayan peak at dusk",
+        url: "/everest-dither.png",
+        width: 1920,
+        height: 1310,
+        alt: "Snow-covered Himalayan peak rendered as a grayscale ordered dither",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
+    site: site.xHandle,
+    creator: site.xHandle,
     title: `${site.name} — Building Intelligence at Altitude`,
     description: site.description,
-    images: ["/everest-bg.jpg"],
+    images: ["/everest-dither.png"],
   },
   robots: {
     index: true,
@@ -63,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col overflow-x-clip bg-black font-sans text-white antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-100 focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Skip to content
         </a>

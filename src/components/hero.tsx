@@ -53,7 +53,7 @@ function ProductCard({
   return (
     <aside
       aria-labelledby={headingId}
-      className="flex h-full min-w-0 items-center gap-4 border border-white/15 bg-black/85 p-4 [text-shadow:none] sm:gap-5 sm:p-5"
+      className="flex h-full min-w-0 items-center gap-4 border border-white/15 bg-black/85 p-4 text-shadow-none sm:gap-5 sm:p-5"
     >
       <div
         aria-hidden="true"
@@ -86,6 +86,9 @@ function ProductCard({
         <p className="mt-3 sm:mt-4">
           <a
             href={actionHref}
+            {...(actionHref.startsWith("http")
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
             aria-label={actionAriaLabel}
             className={cn(
               "inline-block touch-manipulation bg-white px-4 py-2 text-[13px] font-semibold text-black transition-colors duration-300 hover:bg-zinc-300 sm:px-5 sm:py-2.5 sm:text-sm",
@@ -145,7 +148,7 @@ export function Hero() {
             </span>
             <span
               aria-hidden="true"
-              className="block aspect-[1200/210] w-full [filter:drop-shadow(0_2px_12px_rgba(0,0,0,0.85))]"
+              className="block aspect-1200/210 w-full filter-[drop-shadow(0_2px_12px_rgba(0,0,0,0.85))]"
             >
               <DitherShader
                 src={wordmarkSrc}
@@ -164,7 +167,7 @@ export function Hero() {
         <div className="min-h-0 flex-1" />
 
         <div className="flex w-full min-w-0 justify-center px-5 pb-5 sm:px-8">
-          <div className="grid w-full max-w-[1060px] min-w-0 gap-4 lg:grid-cols-2">
+          <div className="grid w-full max-w-265 min-w-0 gap-4 lg:grid-cols-2">
             <Reveal immediate delay={0.35} className="min-w-0">
               <ProductCard
                 headingId="ohm-heading"
@@ -202,6 +205,41 @@ export function Hero() {
           <p className="hidden shrink-0 font-mono text-zinc-400 tabular-nums sm:block">
             27.9881° N · 86.9250° E
           </p>
+          <nav
+            aria-label="Social media"
+            className="flex shrink-0 items-center gap-4 sm:gap-5"
+          >
+            <a
+              href={site.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="everestz on GitHub (opens in a new tab)"
+              className={cn("inline-flex items-center", focusRing)}
+            >
+              <img
+                src="/github.svg"
+                alt=""
+                width={16}
+                height={16}
+                className="size-4 brightness-0 invert transition-opacity duration-300 opacity-30  hover:opacity-70"
+              />
+            </a>
+            <a
+              href={site.xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="everestz on X (opens in a new tab)"
+              className={cn("inline-flex items-center", focusRing)}
+            >
+              <img
+                src="/x.svg"
+                alt=""
+                width={16}
+                height={16}
+                className="size-4 brightness-0 invert transition-opacity duration-300 opacity-30  hover:opacity-70"
+              />
+            </a>
+          </nav>
         </footer>
       </div>
 

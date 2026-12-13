@@ -3,6 +3,9 @@ export const site = {
   name: "everestz",
   description:
     "everestz is an independent technology company building intelligent systems, products, and research for the long term.",
+  githubUrl: "https://github.com/everestz-ai",
+  xUrl: "https://x.com/everestzai",
+  xHandle: "@everestzai",
 } as const;
 
 /** TODO: Replace waitlistEmail with ohm's real waitlist inbox. */
@@ -13,10 +16,9 @@ export const ohm = {
   waitlistEmail: "hello@everestz.com",
 } as const;
 
-/** TODO: Point url at everestz's real open source home (e.g. its GitHub org). */
 export const oss = {
   name: "oss",
   description:
     "The open source factory — tools and libraries built in the open, for anyone to use, extend, and build upon.",
-  url: "#",
+  url: site.githubUrl,
 } as const;
