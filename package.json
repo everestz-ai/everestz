@@ -7,9 +7,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "fix": "biome check --write",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv worker-configuration.d.ts",
+    "db:migrate:local": "wrangler d1 execute everestz-waitlist --local --file=./migrations/0001_create_waitlist.sql",
+    "db:migrate:remote": "wrangler d1 execute everestz-waitlist --remote --file=./migrations/0001_create_waitlist.sql"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.0",
     "clsx": "^2.1.1",
     "motion": "^15.0.2",
     "next": "16.5.1",
@@ -18,14 +26,16 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.2",
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@biomejs/biome": "2.6.11",
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tailwindcss": "4.3.5",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
   },
   "packageManager": "bun@1.4.5",
   "ignoreScripts": [

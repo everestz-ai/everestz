@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the existing Worker name in the Cloudflare dashboard.
+  "name": "everestz",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-13",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "everestz"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "WAITLIST_DB",
+      "database_name": "everestz-waitlist",
+      "database_id": "371501f3-fd5a-4876-930a-cc032584ff1c"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "WAITLIST_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "TURNSTILE_ALLOWED_HOSTNAMES": "everestz.com,www.everestz.com"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

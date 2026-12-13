@@ -1,6 +1,9 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
 import { CopyrightYear } from "@/components/copyright-year";
 import { DitherShader } from "@/components/dither-shader";
 import { Reveal } from "@/components/reveal";
+import { WaitlistForm } from "@/components/waitlist-form";
 import { ohm, oss, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -34,9 +37,10 @@ interface ProductCardProps {
   tileSrc: string;
   tileMode: "bayer" | "halftone";
   tileLabel: string;
-  actionLabel: string;
-  actionHref: string;
-  actionAriaLabel: string;
+  actionLabel?: string;
+  actionHref?: string;
+  actionAriaLabel?: string;
+  children?: ReactNode;
 }
 
 function ProductCard({
@@ -49,6 +53,7 @@ function ProductCard({
   actionLabel,
   actionHref,
   actionAriaLabel,
+  children,
 }: ProductCardProps) {
   return (
     <aside
@@ -72,7 +77,7 @@ function ProductCard({
         />
       </div>
 
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
         <h2
           id={headingId}
           translate="no"
@@ -83,21 +88,23 @@ function ProductCard({
         <p className="mt-1 line-clamp-3 text-[13px] leading-5 text-zinc-300 sm:line-clamp-none sm:text-sm sm:leading-6">
           {description}
         </p>
-        <p className="mt-3 sm:mt-4">
-          <a
-            href={actionHref}
-            {...(actionHref.startsWith("http")
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
-            aria-label={actionAriaLabel}
-            className={cn(
-              "inline-block touch-manipulation bg-white px-4 py-2 text-[13px] font-semibold text-black transition-colors duration-300 hover:bg-zinc-300 sm:px-5 sm:py-2.5 sm:text-sm",
-              focusRing,
-            )}
-          >
-            {actionLabel}
-          </a>
-        </p>
+        {children ?? (
+          <p className="mt-3 sm:mt-4">
+            <a
+              href={actionHref}
+              {...(actionHref?.startsWith("http")
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+              aria-label={actionAriaLabel}
+              className={cn(
+                "inline-block touch-manipulation bg-white px-4 py-2 text-[13px] font-semibold text-black transition-colors duration-300 hover:bg-zinc-300 sm:px-5 sm:py-2.5 sm:text-sm",
+                focusRing,
+              )}
+            >
+              {actionLabel}
+            </a>
+          </p>
+        )}
       </div>
     </aside>
   );
@@ -176,10 +183,9 @@ export function Hero() {
                 tileSrc="/ohm.webp"
                 tileMode="halftone"
                 tileLabel="The ohm Omega symbol rendered as a black-and-white ordered dither"
-                actionLabel="Join the waitlist"
-                actionHref={`mailto:${ohm.waitlistEmail}?subject=Join%20the%20ohm%20waitlist&body=Please%20add%20me%20to%20the%20ohm%20waitlist.`}
-                actionAriaLabel="Join the ohm waitlist by email"
-              />
+              >
+                <WaitlistForm />
+              </ProductCard>
             </Reveal>
             <Reveal immediate delay={0.45} className="min-w-0">
               <ProductCard
@@ -216,12 +222,13 @@ export function Hero() {
               aria-label="everestz on GitHub (opens in a new tab)"
               className={cn("inline-flex items-center", focusRing)}
             >
-              <img
+              <Image
                 src="/github.svg"
                 alt=""
                 width={16}
                 height={16}
-                className="size-4 brightness-0 invert transition-opacity duration-300 opacity-30  hover:opacity-70"
+                unoptimized
+                className="size-4 brightness-0 invert transition-opacity duration-300 opacity-30 hover:opacity-70"
               />
             </a>
             <a
@@ -231,12 +238,13 @@ export function Hero() {
               aria-label="everestz on X (opens in a new tab)"
               className={cn("inline-flex items-center", focusRing)}
             >
-              <img
+              <Image
                 src="/x.svg"
                 alt=""
                 width={16}
                 height={16}
-                className="size-4 brightness-0 invert transition-opacity duration-300 opacity-30  hover:opacity-70"
+                unoptimized
+                className="size-4 brightness-0 invert transition-opacity duration-300 opacity-30 hover:opacity-70"
               />
             </a>
           </nav>

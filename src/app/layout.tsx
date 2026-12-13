@@ -14,9 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    "https://everestz.com",
-  ),
+  metadataBase: new URL("https://everestz.com"),
   title: {
     default: `${site.name} — Building Intelligence at Altitude`,
     template: `%s · ${site.name}`,

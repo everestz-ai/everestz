@@ -83,7 +83,11 @@ function parseColor(color: string): [number, number, number] {
   }
   const match = color.match(/rgb\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)\)/i);
   if (match) {
-    return [parseInt(match[1], 10), parseInt(match[2], 10), parseInt(match[3], 10)];
+    return [
+      parseInt(match[1], 10),
+      parseInt(match[2], 10),
+      parseInt(match[3], 10),
+    ];
   }
   return [0, 0, 0];
 }
