@@ -1,10 +1,2 @@
 # Copy to .dev.vars for local Worker previews. Never commit the real values.
 NEXTJS_ENV=development
-
-# Required for local waitlist submissions.
-# The site key must also be available to `next build` as
-# NEXT_PUBLIC_TURNSTILE_SITE_KEY so the browser widget can be rendered.
-TURNSTILE_SECRET_KEY=
-
-# Local development hostnames only. Production values live in wrangler.jsonc.
-TURNSTILE_ALLOWED_HOSTNAMES=localhost,127.0.0.1

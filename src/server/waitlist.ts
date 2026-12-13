@@ -1,23 +1,18 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { normalizeEmail } from "@/lib/waitlist";
-import { verifyTurnstile } from "@/server/turnstile";
 
 const MAX_BODY_BYTES = 8 * 1024;
-const MAX_TURNSTILE_TOKEN_LENGTH = 2048;
 const UNAVAILABLE_MESSAGE =
   "The waitlist is temporarily unavailable. Please try again.";
 
 interface WaitlistRequest {
   email?: unknown;
   company?: unknown;
-  turnstileToken?: unknown;
 }
 
 interface WaitlistConfig {
   db: D1Database;
   rateLimiter: RateLimit;
-  turnstileSecret: string;
-  turnstileAllowedHostnames: Set<string>;
 }
 
 function json(
@@ -40,20 +35,9 @@ function getConfig(env: CloudflareEnv): WaitlistConfig | null {
     return null;
   }
 
-  if (!env.TURNSTILE_SECRET_KEY || !env.TURNSTILE_ALLOWED_HOSTNAMES) {
-    console.error("Turnstile is not configured");
-    return null;
-  }
-
   return {
     db: env.WAITLIST_DB,
     rateLimiter: env.WAITLIST_RATE_LIMITER,
-    turnstileSecret: env.TURNSTILE_SECRET_KEY,
-    turnstileAllowedHostnames: new Set(
-      env.TURNSTILE_ALLOWED_HOSTNAMES.split(",")
-        .map((hostname) => hostname.trim().toLowerCase())
-        .filter(Boolean),
-    ),
   };
 }
 
@@ -92,7 +76,6 @@ async function parseRequest(
       return {
         email: formData.get("email"),
         company: formData.get("company"),
-        turnstileToken: formData.get("cf-turnstile-response"),
       };
     }
 
@@ -149,22 +132,6 @@ export async function handleWaitlistRequest(
   const email = normalizeEmail(body.email);
   if (!email) {
     return json({ error: "Enter a valid email address." }, 400);
-  }
-
-  const token =
-    typeof body.turnstileToken === "string" ? body.turnstileToken : "";
-  if (!token || token.length > MAX_TURNSTILE_TOKEN_LENGTH) {
-    return json({ error: "Complete the verification, then try again." }, 400);
-  }
-
-  const verified = await verifyTurnstile({
-    secret: config.turnstileSecret,
-    token,
-    remoteIp: clientIp,
-    allowedHostnames: config.turnstileAllowedHostnames,
-  });
-  if (!verified) {
-    return json({ error: "Verification failed. Please try again." }, 400);
   }
 
   try {

@@ -1,5 +1,4 @@
 export const MAX_EMAIL_LENGTH = 254;
-export const TURNSTILE_ACTION = "waitlist";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

@@ -32,9 +32,6 @@
       }
     }
   ],
-  "vars": {
-    "TURNSTILE_ALLOWED_HOSTNAMES": "everestz.com,www.everestz.com"
-  },
   "observability": {
     "enabled": true
   }

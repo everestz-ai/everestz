@@ -1,26 +1,17 @@
 "use client";
 
 import type { SubmitEvent } from "react";
-import { useEffect, useState } from "react";
-import { useTurnstile } from "@/hooks/use-turnstile";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { MAX_EMAIL_LENGTH, normalizeEmail } from "@/lib/waitlist";
-
-const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 type FormStatus = "idle" | "submitting" | "success";
 
 export function WaitlistForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [error, setError] = useState("");
-  const turnstile = useTurnstile(turnstileSiteKey);
 
   const isSubmitting = status === "submitting";
-  const visibleError = error || turnstile.error;
-
-  useEffect(() => {
-    if (turnstile.token) setError("");
-  }, [turnstile.token]);
 
   function fail(message: string) {
     setError(message);
@@ -38,16 +29,6 @@ export function WaitlistForm() {
       return;
     }
 
-    if (!turnstileSiteKey) {
-      fail("Verification is unavailable. Please try again later.");
-      return;
-    }
-
-    if (!turnstile.token) {
-      fail("Complete the verification, then try again.");
-      return;
-    }
-
     setStatus("submitting");
     setError("");
 
@@ -58,7 +39,6 @@ export function WaitlistForm() {
         body: JSON.stringify({
           email,
           company: formData.get("company"),
-          turnstileToken: turnstile.token,
         }),
       });
       const data = (await response.json().catch(() => null)) as {
@@ -67,17 +47,14 @@ export function WaitlistForm() {
 
       if (!response.ok) {
         fail(data?.error ?? "Something went wrong. Please try again shortly.");
-        turnstile.reset();
         return;
       }
 
-      turnstile.remove();
       setStatus("success");
     } catch {
       fail(
         "We couldn’t reach the waitlist. Check your connection and try again.",
       );
-      turnstile.reset();
     }
   }
 
@@ -139,16 +116,14 @@ export function WaitlistForm() {
         />
       </div>
 
-      <div ref={turnstile.containerRef} className="mt-2 min-h-16.25" />
-
       <p
         aria-live="polite"
         className={cn(
           "mt-2 text-xs leading-5",
-          visibleError ? "text-red-300" : "text-zinc-400",
+          error ? "text-red-300" : "text-zinc-400",
         )}
       >
-        {visibleError || "Occasional updates about ohm. No spam."}
+        {error || "Occasional updates about ohm. No spam."}
       </p>
     </form>
   );
