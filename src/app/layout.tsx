@@ -22,8 +22,13 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   icons: {
-    icon: [{ url: "/logo.png", sizes: "1024x1024", type: "image/png" }],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    icon: [
+      {
+        url: "/favicon.ico",
+        sizes: "any",
+        type: "image/x-icon",
+      },
+    ],
   },
   openGraph: {
     title: `${site.name} — Building Intelligence at Altitude`,
