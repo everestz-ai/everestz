@@ -203,17 +203,17 @@ export function Hero() {
           </div>
         </div>
 
-        <footer className="flex w-full min-w-0 items-center justify-between gap-x-6 border-t border-white/15 px-5 py-3 text-xs text-zinc-300 sm:px-8 lg:px-12">
-          <p className="shrink-0">
+        <footer className="grid w-full min-w-0 grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 border-t border-white/15 px-5 py-3 text-xs text-zinc-300 sm:grid-cols-[1fr_auto_1fr] sm:px-8 lg:px-12">
+          <p className="col-start-1 row-start-1 shrink-0 justify-self-start">
             © <CopyrightYear />
             <span translate="no">{site.name}</span>
           </p>
-          <p className="hidden shrink-0 font-mono text-zinc-400 tabular-nums sm:block">
+          <p className="col-span-2 row-start-2 shrink-0 justify-self-center font-mono text-zinc-400 tabular-nums sm:col-span-1 sm:col-start-2 sm:row-start-1">
             27.9881° N · 86.9250° E
           </p>
           <nav
             aria-label="Social media"
-            className="flex shrink-0 items-center gap-4 sm:gap-5"
+            className="col-start-2 row-start-1 flex shrink-0 items-center gap-4 justify-self-end sm:col-start-3 sm:gap-5"
           >
             <a
               href={site.githubUrl}
